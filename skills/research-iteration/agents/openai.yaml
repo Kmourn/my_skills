@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研方法迭代"
+  short_description: "由已有实验定位方法边界，检验机制解释，设计并证伪下一版方案"
+  default_prompt: "使用 $research-iteration 复核现有方法的失败样本，判断是否值得迭代，并提出可验证的完整改动。"

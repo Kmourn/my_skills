@@ -1,231 +1,43 @@
 ---
-name: "experiment-plan"
-description: "Turn a research question or method proposal into a claim-driven software experiment plan with baselines, ablations, metrics, run order, and resource estimates. Use when the user requests detailed experimental design; this Skill plans work but does not authorize running it."
+name: experiment-plan
+description: 将研究问题或方法方案转成可执行的软件实验计划，选择 benchmark、横向 baseline、纵向消融、指标、运行顺序与资源预算。适用于设计先导、正式评测或贡献验证。计划本身不授予运行权限。
 ---
 
-# Experiment Plan: Claim-Driven, Paper-Oriented Validation
+# 软件实验规划
 
-Use the current task's research question, proposal, constraints, and existing records.
+以待做的决定为起点。用户只问某个对照、数据集或工时，就集中处理这一项。完整规划时沿用已有方案、主张、版本、划分和资源限制，复用已经验证的环节。
 
-## Overview
+## 确定主张和证据
 
-Use this skill after the method is stable enough that the next question becomes: **what exact experiments should we run, in what order, to test the claims?** For a task that spans question formation through writing, use `research-cycle` to coordinate the broader work.
+说明问题、主要贡献、最有力的竞争解释，以及哪些结果会支持、削弱或仍不足以判断主张。必要时核对[研究价值与实质区分](../_shared/references/research-value-and-differentiation.md)。若论文主张依赖某个新技术或复杂模块，安排最强的合理简化方案检验必要性。消融能帮助解释贡献，原创性还需对照已有研究。
 
-Turn a proposal into a compact **claim -> discriminating evidence -> run order** roadmap that tests:
+## 根据要回答的问题选择评测
 
-1. whether the method solves the anchored problem
-2. whether the dominant contribution accounts for the observed benefit
-3. whether extra complexity is needed
-4. whether any central frontier-model-era component adds value
+| 要回答的问题 | 评测选择 | 需要看清的差异 |
+|---|---|---|
+| 相较已有方法有什么优势 | 横向比较优先采用领域公认、与目标匹配且有代表性的公开基准与标准协议。范围允许时覆盖完整相关任务集 | 保留原生方法和有代表性的技术路线，核对论文、实现、发表状态和适用条件。记录适配或复现偏差，避免因表现差剔除有意义的对手 |
+| 本方法的收益来自哪里 | 纵向消融从真实未改动的基座或前版出发，按实际结构移除、启用或组合机制。可用少量具有区分力的场景并观测中间量 | 说明每组相对谁改变了什么。存在交互时增加能区分交互的组合。其他论文方法归横向比较，替换成架构外的算法通常属于设计比较 |
+| 适用边界在哪里 | 先导优先覆盖不确定性最大的条件，保留未受扰参照、失败端和可能饱和的条件 | 优先比较基座与完整方案。按诊断需要增加对照。先导估计余量、方差与成本，支持后续取舍 |
 
-## Planning heuristics
+横向与纵向可以共用数据，也可以采用不同场景。自定义条件需说明标准基准缺少什么、如何复现、结论能推广到哪里。若多个数据集重复回答同一问题，比较新增信息与成本。横向范围根据问题、社区协议和资源确定。基于先导结果收缩范围时，保留原筛选范围、负结果和调整理由，标明事后探索，在独立样本上确认收缩后的主张。
 
-- Use the current task's research workspace and existing records; a task-local `research/` directory is one option when none exists.
-- Start with one dominant claim and an optional supporting claim, a few decisive experiment blocks, and strong baseline families. Adjust their number to the question and constraints; these are compactness heuristics, not scientific acceptance thresholds.
-- Choose repetitions and random seeds from the sources of stochastic variation, required precision, available variance estimates, budget, and a declared stopping rule. Do not prescribe a universal seed count or treat a completed count as sufficient evidence. If the rationale is not yet available, mark it pending; deterministic runs need no artificial seed repetition.
+## 公平性与判读
 
-## Workflow
+- 区分训练预算、冻结部分、可访问信息、查询次数、采样量和调参机会。不同架构适用的对照可以不同，注明适用范围。需要时分别给出原生配置和等预算比较。
+- 对效率主张说明硬件、批量、并行度、缓存和计时边界。缓存若改变随机重采样或可用历史，会改变比较对象。区分算法增量耗时与端到端延迟，必要时报告分位数和超时率。
+- 先确定独立重复单位和配对方式。共享初态、轨迹、数据源的多个观测可能相关。汇总结果同时检查独立单位上的收益与损伤，防止少数长序列主导。结合波动来源、精度要求、先导方差和预算选择重复数、随机种子及停止准则。
+- 写清主要指标、干预时点、关键参数、划分和判定标准。分开记录运行故障、有效负结果与证据不足。明确单步代理指标能否代表整项任务，保留不利条件与失败案例。
 
-### Phase 0: Load the Proposal Context
+## 排程和交付
 
-Read the most relevant existing proposal, review, and research-record files when they exist; do not require particular filenames.
+按信息价值和依赖关系排序。可选择数据或指标核验、基线复现、广覆盖先导、独立确认、关键消融、稳健性与附录补充。冻结模型的回放无需为套用训练流程另做过拟合测试。核心比较优先，额外实验按能否改变结论取舍。
 
-Reuse their claim/prediction IDs and artifact links. Preserve the plan version being tested and distinguish planned runs from actual outputs; do not rebuild completed work as a new plan.
+用适用的任务、条件、方法、配对单位和重复次数计算有效运行量，扣除复用项与不适用组合。根据实测吞吐估算设备时和墙钟时间，列出准备、验证、人工评测、并发瓶颈及失败恢复开销。缺少速度数据时说明估算依据或给出测量办法。优先交代首个能决定继续、调整或停止的节点。
 
-Extract:
+复用现有计划与运行记录，按需选取下面的字段。论文任务可注明正文、附录和暂不开展的部分，保留目标图表。已有追踪入口时无需另建表格。
 
-- **Problem Anchor**
-- **Dominant contribution**
-- **Optional supporting contribution**
-- **Critical reviewer concerns**
-- **Data / compute / timeline constraints**
-- **Which frontier primitive is central, if any**
+| 主张与竞争解释 | 方法及数据划分 | 指标与判据 | 顺序、工时与风险 | 版本、运行和结果入口 |
+|---|---|---|---|---|
+| 哪个判断会改变 | 相对谁，控制哪些差异 | 何种证据足够或不足 | 必做项、可选项与止损条件 | 计划与实跑分列，保留偏离原因 |
 
-If these files do not exist, derive the same information from the user's prompt.
-
-### Phase 1: State the Claims to Test
-
-Before proposing experiments, write down the claims and predictions to test, including meaningful rival explanations.
-
-Use this structure:
-
-- **Primary claim**: the main testable contribution, such as better performance, efficiency, user experience, meeting a new need, or a mechanism-level advance
-- **Supporting claim**: optional, only if it directly strengthens the main paper story
-- **Rival explanation**: e.g. "the gain only comes from more parameters," "the gain only comes from a larger search space," or "the modern component adds no value"
-- **Discriminating evidence**: what outcomes would support, challenge, or leave each claim unresolved under stated assumptions?
-
-Keep only the claims needed to answer the question; record why additional inseparable claims are necessary when relevant.
-
-When the contribution or its distinction from prior work needs clarification, read [research value and differentiation](../_shared/references/research-value-and-differentiation.md).
-
-### Phase 2: Build the Experimental Storyline
-
-Design the paper around a compact set of experiment blocks. Default to the following blocks and delete any that are not needed:
-
-1. **Main anchor result** — does the method solve the actual bottleneck?
-2. **Contribution validation** — do comparisons support the claimed value, and which contribution accounts for it?
-3. **Simplicity / elegance check** — can a bigger or more fragmented version be avoided?
-4. **Frontier necessity check** — if an LLM / VLM / Diffusion / RL-era component is central, is it actually the right tool?
-5. **Failure analysis or qualitative diagnosis** — what does the method still miss?
-
-For each block, decide whether it belongs in:
-
-- **Main paper** — essential to defend the core claims
-- **Appendix** — useful but non-blocking
-- **Cut** — interesting, but not worth the paper budget
-
-Prefer one strong baseline family over many weak baselines. If a stronger modern baseline exists, use it instead of padding the list.
-
-### Phase 3: Specify Each Experiment Block
-
-For every kept block, fully specify:
-
-- **Claim / prediction tested**: reuse existing IDs
-- **Why this block exists**
-- **Dataset / split / task**
-- **Compared systems**: strongest baselines, ablations, and variants only
-- **Metrics**: decisive metrics first, secondary metrics second
-- **Setup details**: backbone, frozen vs trainable parts, key hyperparameters, training budget, repetitions/seeds and their rationale
-- **Decision criteria**: supporting, challenging, and indeterminate outcomes, plus the stopping rule
-- **Failure interpretation**: distinguish an execution failure from a negative or inconclusive scientific result
-- **Table / figure target**: where this result should appear in the paper
-
-Special rules:
-
-- **Contribution validation** should use comparisons and, where appropriate, ablations to test the claimed value and where it comes from. Originality requires comparison with prior literature; an ablation does not prove originality.
-- A **simplicity check** should usually compare the final method against either an overbuilt variant or a tempting extra component that the paper intentionally rejects.
-- A **frontier necessity check** should usually compare the chosen modern primitive against the strongest plausible simpler or older alternative.
-- If the proposal is intentionally non-frontier, say so explicitly and skip the frontier block instead of forcing one.
-
-### Phase 4: Turn the Plan Into an Execution Order
-
-Build a realistic run order so the user knows what to do first.
-
-Use this milestone structure:
-
-1. **Sanity stage** — data pipeline, metric correctness, one quick overfit or toy split
-2. **Baseline stage** — reproduce the strongest baseline(s)
-3. **Main method stage** — run the final method on the primary setting
-4. **Decision stage** — run the decisive comparisons and ablations for contribution validation, simplicity, and frontier necessity
-5. **Polish stage** — robustness, qualitative figures, appendix extras
-
-For each milestone, estimate:
-
-- compute cost
-- expected turnaround time
-- stop / go decision gate
-- risk and mitigation
-
-Separate **must-run** from **nice-to-have** experiments.
-
-### Phase 5: Write the Outputs
-
-#### Step 5.1: Update the existing plan or research record
-
-Reuse the existing file, section, IDs, and links. Create a separate plan only when it helps review or execution; `EXPERIMENT_PLAN.md` is an example filename. Adapt this structure to missing information rather than duplicating an existing record:
-
-```markdown
-# Experiment Plan
-
-**Problem**: [problem]
-**Method Thesis**: [one-sentence thesis]
-**Date**: [today]
-**Plan version / existing record**: [version and link]
-
-## Claim Map
-| Claim / Prediction ID | Why It Matters | Discriminating Evidence | Linked Blocks |
-|-------|-----------------|-----------------------------|---------------|
-| C1    | ...             | ...                         | B1, B2        |
-
-## Paper Storyline
-- Main paper must test and report:
-- Appendix can support:
-- Experiments intentionally cut:
-
-## Experiment Blocks
-
-### Block 1: [Name]
-- Claim / prediction tested:
-- Why this block exists:
-- Dataset / split / task:
-- Compared systems:
-- Metrics:
-- Setup details and repetition/seed rationale:
-- Decision criteria and stopping rule:
-- Failure interpretation:
-- Table / figure target:
-- Priority: MUST-RUN / NICE-TO-HAVE
-
-### Block 2: [Name]
-...
-
-## Run Order and Milestones
-| Milestone | Goal | Runs | Decision Gate | Cost | Risk |
-|-----------|------|------|---------------|------|------|
-| M0        | ...  | ...  | ...           | ...  | ...  |
-
-## Compute and Data Budget
-- Total estimated GPU-hours:
-- Data preparation needs:
-- Human evaluation needs:
-- Biggest bottleneck:
-
-## Risks and Mitigations
-- [Risk]:
-- [Mitigation]:
-
-## Final Checklist
-- [ ] Main paper tables are covered
-- [ ] Core claims have supporting, challenging, and indeterminate outcome criteria
-- [ ] Contribution validation, simplicity, and any frontier contribution are tested where claimed
-- [ ] Negative results, execution failures, and deviations have a place in the existing record
-- [ ] Nice-to-have runs are separated from must-run runs
-```
-
-#### Step 5.2: Extend existing run tracking when useful
-
-Use the current run table or linked run records. A separate `EXPERIMENT_TRACKER.md` is optional. Keep detailed setup and metrics in their existing records; this table can provide the connections:
-
-```markdown
-# Experiment Tracker
-
-| Run ID | Claim / Prediction / Block | Plan version / planned setup | Actual run / output or failure | Analysis / figure / manuscript | Status / deviations |
-|--------|----------------------------|------------------------------|--------------------------------|--------------------------------|---------------------|
-| R001   | C1 / P1 / B1               | [plan and setup link]        | pending                        | pending                        | planned             |
-```
-
-After an authorized run, link its command, code/data/environment versions, actual parameters and seeds, and raw output or failure record. Analysis and figure/manuscript links are added when available. Preserve unsuccessful runs and the plan they tested; record deviations instead of silently rewriting the plan. Reuse existing IDs, or retain one mapping when a downstream tool requires a different format. Do not copy the same result into several registries.
-
-#### Step 5.3: Present a Brief Summary to the User
-
-```
-Experiment plan ready.
-
-Must-run blocks:
-- [Block 1]
-- [Block 2]
-
-Highest-risk assumption:
-- [risk]
-
-Next proposed runs, subject to existing task authorization:
-- [run or unresolved prerequisite]
-
-Plan / research record: <existing file or section>
-Run tracking, when needed: <existing table or file>
-```
-
-## Key Rules
-
-- **Planning is not execution permission.** Run only software experiments already authorized for the task; never auto-run ROS nodes or physical-motion tests.
-
-- **Every experiment needs a purpose.** Test a claim or prediction, distinguish rivals, or establish that the pipeline and metrics can produce interpretable evidence; cut runs that add no useful information.
-- **Prefer a compact paper story.** Design the main comparisons first, then add the ablations needed to interpret them.
-- **Defend simplicity explicitly.** If complexity is a concern, include a deletion study or a stronger-but-bloated variant comparison.
-- **Test frontier choices explicitly.** If a modern primitive is central, compare it with the strongest plausible simpler alternative and report what the evidence supports.
-- **Prefer strong baselines over long baseline lists.** A short, credible comparison set is better than a padded one.
-- **Separate must-run from nice-to-have.** Do not let appendix ideas delay the core paper evidence.
-- **Reuse proposal constraints.** Do not invent unrealistic budgets or data assumptions.
-- **Do not fabricate results.** Plan evidence; do not claim evidence.
-
-For broader research coordination use `research-cycle`; this Skill contributes the detailed experimental roadmap without requiring the upstream package's other commands.
+实际运行需有相应授权。复用原始命令、代码与数据版本、环境、参数、随机种子、输出或失败记录，区分计划和已完成证据。涉及 ROS 或实物运动时遵守既有授权边界。

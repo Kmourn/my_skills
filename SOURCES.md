@@ -5,6 +5,7 @@
 | 来源 | 本地 Skill | 许可证 | 本地适配 |
 | --- | --- | --- | --- |
 | 本地编写 | `steady-progress`、`scene-mode-collaboration`、`research-cycle` | 本仓库自有 | 通用推进规则，以及按场景、模式和任务规模组织工作；记忆确认、Skill 沉淀、实际子智能体和人数强度规则统一归入 `steady-progress`。 |
+| 本地编写 | `research-iteration` | 本仓库自有 | 从失败样本判断方法边界，推导改动并用简单对照和反例检验。与科研全流程协调、软件评测计划分开使用。 |
 | 本地编写；用户于 2026-10-30 确认的研究价值评估准则 | `research-cycle`、`hypothesis-generation`、`literature-review`、`scientific-critical-thinking`、`experiment-plan`，共用[研究价值与实质区分](skills/_shared/references/research-value-and-differentiation.md) | 本地自编部分沿用现有授权状态 | 不以“绝对原创”为门槛，依据最接近工作辨明新增价值、真实重合与可检验差异；按需读取单份共享参考，普通综述与统计复核不强制生成贡献评估。 |
 | 本地编写；用户于 2026-10-30 确认的人主导修稿流程 | `scientific-writing` 的[交互修稿](skills/scientific-writing/references/human-directed-revision.md)，由 `ieee-polishing` 按需引用 | 随 `scientific-writing` 的 MIT 许可 | 人给建议，AI 先定位并展示原文、拟改文及范围，作者确认后只改选中部分；保留当前基线，用实际源码差异及 PDF 比较效果。基于本次用户约定独立编写，不复制或安装调研候选包。 |
 | [lennney/stop-that-shit](https://github.com/lennney/stop-that-shit)（此前保存的本地副本） | `stop-that-shit`、`stss` | [MIT](licenses/stop-that-shit-LICENSE) | 按任务需要调用，允许自动选择。未安装 Guard 或 Hook。 |
@@ -20,7 +21,7 @@
 | 本地编写；复用客户端已有 API 配置 | `scientific-writing` 的 [GPT–DeepSeek 协作](skills/scientific-writing/references/deepseek_collaboration.md) | 随 `scientific-writing` 的 MIT 许可 | 用户启用的学术写作分工：GPT 提想法、组织论证并核对科学含义，DeepSeek 优化表达；保留有效展开和期刊语气，在已有任务授权内调用。不分发凭据、机器绑定调用器或私人调用记录。 |
 | 本地编写；[固定方法来源](skills/research-code-style/references/provenance.md) | `research-code-style` | [MIT](skills/research-code-style/LICENSE)及 [ATTRIBUTION](skills/research-code-style/ATTRIBUTION.md) | 科研代码短小直白、参数可见、数据变换顺序明确，按数值行为选择必要检查；不引入方法来源的发行、CI、copier 或记忆流程。 |
 | [openai/skills，固定提交](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/pdf) | `pdf` | [Apache-2.0](skills/pdf/LICENSE.txt) | 按实际目标选用提取、生成、渲染；移除管理员安装示例和固定路径，使用现有工具，按改动范围检查页面。保留许可证与 UI 资源。 |
-| [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) | `experiment-plan` | [MIT](licenses/wanshuiyin-research-LICENSE) | 改为任务内研究记录，去除不存在的上游命令和输出协议依赖；规划不授权运行实验。 |
+| [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) | `experiment-plan` | [MIT](licenses/wanshuiyin-research-LICENSE) | 沿用任务内研究记录，移除上游命令和固定输出协议依赖。按待验证主张选择先导、横向比较、消融、预算与独立确认。规划本身不授权运行实验。 |
 | [msimchowitz/writing-skills](https://github.com/msimchowitz/writing-skills) | `presentation-making` | [MIT](licenses/msimchowitz-writing-skills-LICENSE) | 反馈先作为当前任务规则；跨任务复用或长期记忆须另行确认。 |
 | [JetBrains/skills](https://github.com/JetBrains/skills)（`slides` 元数据注明 OpenAI 来源） | `slides`、`slidev` | [Apache-2.0](skills/slides/LICENSE.txt)、[MIT](skills/slidev/LICENSE.md) | `slidev` 仅用于明确要求的网页演示；可编辑 PPTX 优先用 `slides`。 |
 | [OthmanAdi/planning-with-files，固定提交](https://github.com/OthmanAdi/planning-with-files/tree/51c1caa27f9fefe259e45a7cc92fa79ee8787cd7) | `planning-with-files` | [MIT](skills/planning-with-files/LICENSE) | 复用已有记录、隔离任务；本地标准库 helper 提供会话绑定和两个只读状态 Hook，接入方法见包内 helpers、hooks 和 source 参考。 |

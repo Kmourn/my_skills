@@ -17,11 +17,12 @@
 
 ## 科研
 
-- [research-cycle](skills/research-cycle/SKILL.md)：科研全流程协作。
+- [research-cycle](skills/research-cycle/SKILL.md) 组织科研全流程、限时探索和长时实验验收。
+- [research-iteration](skills/research-iteration/SKILL.md) 从已有实验查明方法边界，用反例判断下一版是否值得迭代。
 - [paper-lookup](skills/paper-lookup/SKILL.md)：论文检索与来源核对。
 - [literature-review](skills/literature-review/SKILL.md)：技术综述、方法比较与证据空白梳理。
 - [hypothesis-generation](skills/hypothesis-generation/SKILL.md)：假说生成。
-- [experiment-plan](skills/experiment-plan/SKILL.md)：软件实验规划。
+- [experiment-plan](skills/experiment-plan/SKILL.md) 规划先导、横向比较、纵向消融和计算预算。
 - [experimental-design](skills/experimental-design/SKILL.md)：随机化、分块与因子实验设计。
 - [research-code-style](skills/research-code-style/SKILL.md)：短小直白、参数可见且便于修改复跑的科研代码。
 - [datalad](skills/datalad/SKILL.md)：大数据内容版本、按需获取与 run/rerun 记录。
