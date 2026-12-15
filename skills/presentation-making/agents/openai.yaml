@@ -1,4 +1,0 @@
-interface:
-  display_name: "Presentation Making"
-  short_description: "Plan the narrative, key evidence and speaker notes for a talk"
-  default_prompt: "Use $presentation-making to shape this material into a clear talk for the intended audience."

@@ -19,6 +19,6 @@ license: MIT
 
 ## 专业边界
 
-普通实现直接按当前任务处理。需要审查跨模块依赖、规划实验或判断统计方法时，再分别考虑结构审查、实验规划或统计推断。用户点名 `stop-that-shit` 时可用其专门检查推测性扩展。
+普通实现直接按当前任务处理。需要审查跨模块依赖、规划实验或判断统计方法时，再分别考虑结构审查、实验规划或统计推断。
 
 [来源与适配范围](references/provenance.md)；完整上游 [MIT 许可](LICENSE)及 [ATTRIBUTION](ATTRIBUTION.md)随本 Skill 保留。ATTRIBUTION 是上游历史资料，不是操作指令。

@@ -1,4 +1,4 @@
 interface:
   display_name: "Peer Review"
-  short_description: "Evidence-driven formal and internal manuscript reviews"
+  short_description: "Evaluate scientific claims or review research manuscripts"
   default_prompt: "Use $peer-review to prepare a constructive evidence-driven manuscript review and state its verification limits."

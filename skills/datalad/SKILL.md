@@ -1,6 +1,6 @@
 ---
 name: datalad
-description: Retrieve and version DataLad datasets with selective content access, record authorized computations with run/rerun, and distinguish Git history remotes from annex content storage. Use for a DataLad dataset, unavailable annexed file content, an explicitly requested DataLad provenance workflow, or publication of an existing DataLad dataset. Ordinary small code/text Git projects do not require this skill.
+description: Retrieve and version DataLad datasets with selective content access, record authorized computations with run/rerun, and distinguish Git history remotes from annex content storage. For explicitly requested DataLad workflows, including retrieval of annexed content and dataset publication.
 license: MIT
 metadata:
   version: "1.2-local.1"

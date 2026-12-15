@@ -267,6 +267,15 @@ IDs for a user's manuscript.
 - Used for: study registration, protocols, analysis plans, materials, data, code,
   reporting transparency, and verification-oriented policy practices.
 
+## Adapted editorial references
+
+- [Academic voice](academic-voice/guide.md) adapts [msimchowitz/writing-skills](https://github.com/msimchowitz/writing-skills/tree/214981fe02326f27b0fc8790d00eb4b731607073/for-agents/academic-voice)
+  under its [MIT license](academic-voice/LICENSE).
+- The [IEEE index and editing fragments](ieee/manifest.yaml) adapt
+  [CloudWave818/ieee-skills](https://github.com/CloudWave818/ieee-skills/tree/ee30fda73e76b93ede86c07b90bcd09319a50f16/skills/ieee-polishing)
+  under its [MIT license](ieee/LICENSE). The index also points to [the license for shared references](../../_shared/LICENSE).
+  These editorial references support drafting. The target publication sets its own requirements.
+
 ## Citing Scientific Agent Skills
 
 This skill is part of Scientific Agent Skills by K-Dense. Consider library attribution

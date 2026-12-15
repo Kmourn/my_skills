@@ -1,6 +1,0 @@
-interface:
-  display_name: "Academic Voice"
-  short_description: "Write with precise, reader-minded purpose"
-  default_prompt: "Use $academic-voice to revise this passage in a clear, thoughtful academic voice."
-policy:
-  allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 ---
 name: slidev
-description: 用户点名 Slidev、明确要求网页幻灯片或在演示中运行交互代码时，制作或修改 Markdown 与 Vue 演示。普通 PPTX、静态代码示例、公式或讲稿无需启用。
+description: 点名调用时制作或修改 Slidev 网页演示，处理 Markdown、Vue 组件和交互代码。
 metadata:
   short-description: "Build developer slide decks with Slidev"
   author: Anthony Fu

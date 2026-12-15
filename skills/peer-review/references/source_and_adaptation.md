@@ -9,13 +9,16 @@ Local adaptation date: 2026-10-01; version 2.3-local.1.
 
 ## Decisions and resources
 
-- Rewrote SKILL.md around formal review and authorized internal pre-review. Journal
-  policy/intake gates are scoped to actual assignments; internal review keeps existing
+- The [manuscript guide](manuscript-review.md) covers formal review and authorized
+  internal pre-review. Journal policy/intake gates are scoped to actual assignments; internal review keeps existing
   evidence IDs and pending-human-review states, following scientific-writing's internal
   draft versus final readiness distinction. No helper confers publication readiness.
-- Routed general scientific evidence appraisal to scientific-critical-thinking and used
-  paper-lookup, pdf, and scientific-writing only as available optional capabilities.
-  Removed automatic library-paper citation and unrelated network lookup requirements.
+- The 2026-12-15 consolidation includes seven evidence appraisal guides from
+  K-Dense Scientific Agent Skills, `scientific-critical-thinking` version 1.3.
+  The same [MIT license](../LICENSE.md) applies. The [appraisal index](core_capabilities.md)
+  links to the six specialized guides. A focused question does not require formal review.
+- Paper lookup, PDF handling and writing remain optional. Library attribution is
+  considered according to the venue and the user's instructions.
 - Retained all eight Python files unchanged: seven local CLIs plus `_common.py`. They
   are dependency-free; each CLI imports common helpers. The scaffold additionally
   calls `validate_review_intake` and reads `assets/review_scaffold_template.md`; the
@@ -23,7 +26,7 @@ Local adaptation date: 2026-10-01; version 2.3-local.1.
   image-generation, plotting, network, or model library is needed.
 - Retained all nine assets. Intake/scaffold assets serve formal review; study profile,
   reporting checklist/catalog, claim matrix, statistics checklist, and citation CSV
-  support the optional audits. `assets/source_ledger.csv` is retained as dated upstream
+  support the optional audits. The [source ledger](../assets/source_ledger.csv) records 2026-07-23 upstream
   provenance, not claimed as fresh local verification. Template values are synthetic
   or incomplete and must not be substituted for manuscript evidence.
 - Retained common_issues, statistical_reproducibility, reporting_standards,

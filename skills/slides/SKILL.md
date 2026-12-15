@@ -1,6 +1,6 @@
 ---
 name: slides
-description: 创建、编辑、重建或检查可编辑的 PowerPoint 幻灯片（PPTX），包括原稿小修、对象保留和排版验收。仅需叙事、提纲或讲稿时直接处理内容。
+description: 设计汇报叙事、逐页内容与讲稿，或制作、修改、检查可编辑的 PowerPoint 幻灯片（PPTX）。只需提纲或内容时直接交付文字。
 license: Apache-2.0
 metadata:
   short-description: "Create and edit PPTX slide decks"
@@ -8,7 +8,11 @@ metadata:
   source: https://github.com/openai/skills/tree/e6afb0d74cc75d220df2faf3dd6c635c2dc6a108/skills/.curated/slides
 ---
 
-# 可编辑 PPTX 制作与检查
+# 汇报设计与 PPTX
+
+设计新汇报或大幅改稿时，按听众需要理解的问题组织论点和证据。时长、模板和已有反馈决定取舍。需要时参考[叙事与证据](references/deck-workflow.md)或[视觉检查](references/visual-design-review.md)。仅做局部改字时保持原有叙事和版式。
+
+## 处理可编辑文件
 
 按用户指定格式和原稿结构选择工具。新建可用 PptxGenJS、python-pptx 或项目已有工具。已有生成源时优先在原流程中修改。仅改几处文字或图表时直接编辑受影响对象，保持原有页面比例、主题、母版、备注、动画和无关页面。先确认工具能保留任务所需的结构，避免为换工具重建整份文稿。
 

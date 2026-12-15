@@ -8,6 +8,6 @@
 | social-media-skills/skills，`6e30eeb2f6736bda8683b6bbaa674af3641d7945` | [voice-builder/SKILL.md](https://github.com/social-media-skills/skills/blob/6e30eeb2f6736bda8683b6bbaa674af3641d7945/skills/voice-builder/SKILL.md)、[validation.md](https://github.com/social-media-skills/skills/blob/6e30eeb2f6736bda8683b6bbaa674af3641d7945/skills/voice-builder/references/validation.md) | 观察必须有样稿依据，生成新内容后逐特征对照；去品牌依赖、私人身份推断、固定通过次数和不可辨识承诺。 | [MIT](../licenses/voice-builder-MIT.txt)，保留 Frank Heijdenrijk 的完整版权和许可 |
 | indigokarasu/imagine，`495b9867ef71181f32c385c8a32691dcf8a8873a` | [SKILL.md](https://github.com/indigokarasu/imagine/blob/495b9867ef71181f32c385c8a32691dcf8a8873a/SKILL.md)、[style_prompt_guide.md](https://github.com/indigokarasu/imagine/blob/495b9867ef71181f32c385c8a32691dcf8a8873a/references/style_prompt_guide.md) | 分开参考风格与目标主体，观察构图、光影、配色、媒介与平衡；取消固定字符数、强制跨会话测试、风格库及日志路由。 | [MIT](../licenses/imagine-MIT.txt)，保留 Indigo Karasu 的完整版权和许可 |
 
-适配正文为重新编写的任务方法，不照搬上游运行入口。本地制作接口为当前可用的 `imagegen`、`scientific-visualization`、`presentation-making`、`slides`，以及确有科研写作需求时的 `scientific-writing`；每次核对是否实际可用，再加载相关 Skill。上游许可不增加未来样稿外发、全局指令修改或付费服务使用权限。
+适配正文为重新编写的任务方法，不照搬上游运行入口。本地制作接口为当前可用的 `imagegen`、`scientific-visualization`、`slides`，以及确有科研写作需求时的 `scientific-writing`；每次核对是否实际可用，再加载相关 Skill。上游许可不增加未来样稿外发、全局指令修改或付费服务使用权限。
 
 核心不新增运行依赖、脚本、自动 hook 或生成引擎。样稿全文、个人画像、试用产物和下载缓存留在任务允许的本地位置，不进入本包。检查与行为试用证据由框架维护记录保存，不能将静态入口校验描述成所有模态生成效果已验证。

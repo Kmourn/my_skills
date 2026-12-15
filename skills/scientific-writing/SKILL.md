@@ -54,15 +54,16 @@ Use precise subjects such as the method or result. The local manuscript preferen
 avoids first person except when authors explicitly name their own concept or method.
 Honor author instructions, keep attribution clear and avoid mechanical passive prose.
 
-Consult only what the passage needs. For a simple edit the guidance above suffices.
-These options do not form a sequence or require installing other skills.
+For a specific editing problem, consult the matching material.
 
-- For exposition or section structure, see [writing principles](references/writing_principles.md)
-  or [IMRAD](references/imrad_structure.md) where appropriate.
-- For a specific voice problem, consult the relevant part of [Academic Voice](../academic-voice/SKILL.md)
-  if available. For a specific IEEE question, the [IEEE index](../ieee-polishing/manifest.yaml)
-  maps sections and editing problems to optional fragments. Preserve the requested
-  scope and return the text without a routing report.
+- [Writing principles](references/writing_principles.md) and [IMRAD](references/imrad_structure.md)
+  address exposition and section structure.
+- [Academic voice](references/academic-voice/guide.md) covers author stance, attribution
+  and register.
+- The [IEEE index](references/ieee/manifest.yaml) covers section conventions,
+  Chinese-to-English translation, reviewer responses and technical editing.
+  Follow only relevant entries, such as [reporting comparative results](references/ieee/static/fragments/failure_mode/result-underreporting.md).
+  Check current venue instructions for formal requirements.
 - For a supplied style sample, compare passages serving the same purpose. Follow the
   observed structure with the study's own facts. Use [report formatting](references/professional_report_formatting.md)
   and [templates](assets/REPORT_FORMATTING_GUIDE.md) only for relevant deliverables.
