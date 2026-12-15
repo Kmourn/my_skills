@@ -1,89 +1,14 @@
 ---
 name: stss
-description: 审查或改写方案与决策文稿，精简防御性措辞，保留影响判断的事实和限制。
+description: 仅在用户明确调用时审查或改写方案、决策文稿中的防御性措辞，保留改变判断的事实和限制。一般写作和工程实现不触发。
 license: MIT
 ---
 
-# Stop That Shit Slop
+# 精简决策文稿
 
-别再废话。
+按读者要做的决定判断每句话的作用。保留事实、数字、责任主体、来源、证据强弱、范围与用户要求的限定。若删去一句会使判断改变或结论失真，保留必要信息。
 
-Make the point without writing for an imaginary critic. Preserve any limitation that changes the reader's decision.
+- **改写（`rewrite`）。** 直接给出精简后的文稿。把主张、决定或建议放在前面，删除无关的过程叙述与预防性辩解，将重复保留意见收敛为准确的一句。重要限制紧邻受影响的判断。已足够清楚时可保持原文。
+- **审查（`audit`）。** 指出影响判断的原句、理由和必要的最小替换。仅审查时不重写全文。需要标注时可用 `DROP` 删除、`CALIBRATE` 调整断言强度、`RELOCATE` 移动限定、`KEEP` 保留。没有问题时直说。
 
-## Stay in scope
-
-Reduce defensive wording in decision-facing text. Do not classify text as AI-written, promise to remove an "AI voice," humanize unrelated prose, or perform a general style cleanup.
-
-Judge sentences by their decision use, not by who or what may have written them.
-
-## Select the mode
-
-- `rewrite`: Return a tighter version. This is the default when the user provides text without a mode.
-- `audit`: Identify defensive writing and propose the smallest useful fix. Do not rewrite the full text.
-
-Follow an explicit mode. Infer the mode from the request only when none is given.
-
-## Record the claims
-
-Before editing, build a private Claim Ledger from the supplied material:
-
-- facts and numbers;
-- named actors and sources;
-- evidence strength;
-- stated uncertainty and scope;
-- the action requested from the reader.
-
-Do not print the ledger unless the user asks for it. Do not add facts, sources, numbers, certainty, or causality.
-
-## Test each defensive sentence
-
-Apply the Sentence Consumer Test:
-
-1. Who will use this sentence?
-2. What decision does it change?
-3. What becomes false or misleading if it is removed?
-
-Choose one action:
-
-- `DROP`: It only narrates diligence, anticipates criticism, apologizes, or says what the document does not attempt.
-- `CALIBRATE`: It contains real uncertainty but uses stacked hedges. Keep one precise limitation.
-- `RELOCATE`: It matters, but interrupts the main claim. Move it next to the affected claim or decision.
-- `KEEP`: It changes a legal, safety, financial, methodological, contractual, or scope decision.
-
-Do not decide from a keyword alone. The same phrase can be waste in one context and necessary in another.
-
-## Rewrite
-
-1. Lead with the requested claim, decision, or proposal.
-2. State scope positively: say what the work covers.
-3. Replace stacked hedges with one evidence-matched qualifier.
-4. Remove internal process narration unless the process is requested or material.
-5. Put a necessary limitation beside the claim it limits.
-6. Compare the result with the Claim Ledger.
-
-Return only the requested artifact unless the user asks for commentary. If the text is already direct and faithful, return it unchanged.
-
-## Audit
-
-Report only actionable findings. For each finding, give:
-
-- the span or sentence;
-- `DROP`, `CALIBRATE`, `RELOCATE`, or `KEEP`;
-- the decision reason;
-- the smallest replacement when one is needed.
-
-Use `NO_DECISION_CONSUMER` when a sentence has no reader decision to serve. If there are no actionable findings, say so and stop.
-
-## Check the claim diff
-
-Before returning the result, verify:
-
-- no supplied fact, number, source, or actor disappeared without reason;
-- no new fact, number, source, or actor appeared;
-- uncertainty did not become certainty;
-- correlation did not become causation;
-- a requested or decision-relevant limitation remains visible.
-
-Run one claim-preserving pass. Do not add a score, a probability that text is AI-written, a change diary, or repeated self-review.
-
-Read [references/examples.md](references/examples.md) when the boundary is ambiguous or the user asks for examples.
+按用户请求选取方式，单独提供原文时默认改写。交付前核对事实与确定性，避免把相关性写成因果或把试点外推到总体。无需给文本来源打分。边界难判时可看[对比例子](references/examples.md)。

@@ -1,6 +1,6 @@
 ---
 name: slides
-description: Create and edit presentation slide decks (`.pptx`) with PptxGenJS and render/validation utilities. Use when tasks involve building a new PowerPoint deck, recreating slides from screenshots/PDFs/reference decks, modifying slide content while preserving editable output, adding charts/diagrams/visuals, or diagnosing layout issues such as overflow, overlaps, and font substitution.
+description: 创建、编辑、重建或检查可编辑的 PowerPoint 幻灯片（PPTX），包括原稿小修、对象保留和排版验收。仅需叙事、提纲或讲稿时直接处理内容。
 license: Apache-2.0
 metadata:
   short-description: "Create and edit PPTX slide decks"
@@ -8,62 +8,29 @@ metadata:
   source: https://github.com/openai/skills/tree/e6afb0d74cc75d220df2faf3dd6c635c2dc6a108/skills/.curated/slides
 ---
 
-# Slides
+# 可编辑 PPTX 制作与检查
 
-## Overview
+按用户指定格式和原稿结构选择工具。新建可用 PptxGenJS、python-pptx 或项目已有工具。已有生成源时优先在原流程中修改。仅改几处文字或图表时直接编辑受影响对象，保持原有页面比例、主题、母版、备注、动画和无关页面。先确认工具能保留任务所需的结构，避免为换工具重建整份文稿。
 
-Use PptxGenJS for slide authoring. Do not use `python-pptx` for deck generation unless the task is inspection-only; keep editable output in JavaScript and deliver both the `.pptx` and the source `.js`.
+## 制作与交付
 
-Keep work in a task-local directory. Only copy final artifacts to the requested destination after rendering and validation pass.
+- 对照材料核实新增或改动的数字、图表、公式、引文和来源。沿用已有模板与字号层级，新建且无约束时可用 16:9。图片保持比例，裁切保留关键信息。
+- 需要编辑的文字、形状和图表尽量使用原生对象。只有截图或 PDF 时按可观察的版面重建，说明无法恢复的结构。使用 SVG 或图片时区分可替换图像与逐项可编辑对象。
+- 交付所需的 PPTX。用户要求重建源或项目需要维护生成流程时，一并提供对应源文件和必要素材。临时渲染与检查文件留在工作目录。
 
-Check only the dependencies needed for the current task: the project Node/PptxGenJS environment, required Python libraries, LibreOffice/Poppler, and fonts. Reuse available project tools; examples using Bash or `python3` are POSIX commands, not evidence that another platform has the same executable names. Before running renderers, direct their temporary directories and caches to an allowed task location (`TMPDIR` on POSIX, or tool-appropriate `TEMP`/`TMP` on Windows), and check external-process behavior. A Python temporary-directory setting alone does not constrain every LibreOffice cache. Exact font and rendering results require validation on the target machine.
+## 验收分两条线
 
-## Bundled Resources
+**对象与内容。** 打开或解析结果，确认改动、页数和所需对象的可编辑性。保留模板时复核主题、母版和布局关联。渲染图不能证明原生对象仍在。
 
-- `scripts/render_slides.py`: Rasterize a `.pptx` or `.pdf` to per-slide PNGs.
-- `scripts/slides_test.py`: Detect content that overflows the slide canvas.
-- `scripts/create_montage.py`: Build a contact-sheet style montage of rendered slides.
-- `scripts/detect_font.py`: Report missing or substituted fonts as LibreOffice resolves them.
+**视觉。** 渲染并查看受影响页面。新建、重排、全局样式变化或无法界定影响时检查全稿。对照原稿或参考，修复遮挡、越界、字体替换、图片变形、残留占位符和不可读的小字，再复查。自动检测辅助目检。报告实际检查范围和无法验证之处，尤其是目标应用的字体与动画表现。
 
-## Workflow
+## 按需选用的检查工具
 
-1. Inspect the request and determine whether you are creating a new deck, recreating an existing deck, or editing one.
-2. Set the slide size up front. Default to 16:9 (`LAYOUT_WIDE`) unless the source material clearly uses another aspect ratio.
-3. Build the deck in JavaScript with PptxGenJS, an explicit theme font, stable spacing, and editable PowerPoint-native elements when practical.
-4. Run the bundled scripts from this skill directory or copy the needed ones into the task workspace. Render the result with `render_slides.py`, review the PNGs, and fix layout issues before delivery.
-5. Run `slides_test.py` for overflow checks when slide edges are tight or the deck is dense.
-6. Deliver the `.pptx`, the authoring `.js`, and any generated assets that are required to rebuild the deck.
-
-## Authoring Rules
-
-- Set theme fonts explicitly. Do not rely on PowerPoint defaults if typography matters.
-- Size text boxes deliberately and verify by rendering; do not rely on PptxGenJS `fit` or `autoFit` for final layout.
-- Use bullet options, not literal `•` characters.
-- Use explicit crop/contain calculations when placing images so aspect ratio and framing are intentional.
-- Prefer native PowerPoint charts for simple bar/line/pie/histogram style visuals so reviewers can edit them later.
-- For charts or diagrams that PptxGenJS cannot express well, render SVG externally and place the SVG in the slide.
-- Fix all unintentional overlap and out-of-bounds issues before delivering. If an overlap is intentional, leave a short code comment near the relevant element.
-
-## Recreate Or Edit Existing Slides
-
-- Render the source deck or reference PDF first so you can compare slide geometry visually.
-- Match the original aspect ratio before rebuilding layout.
-- Preserve editability where possible: text should stay text, and simple charts should stay native charts.
-
-## Validation Commands
-
-Examples below assume you copied the needed scripts into the working directory. If not, invoke the same script paths relative to this skill folder.
+复用可用环境。下列示例从本技能目录调用，路径替换为实际任务路径。只检查所用工具的依赖，将临时目录和渲染器缓存放在允许位置，注意 LibreOffice 子进程也会写缓存。
 
 ```bash
-# Render slides to PNGs for review
 python3 scripts/render_slides.py deck.pptx --output_dir rendered
-
-# Build a montage for quick scanning
 python3 scripts/create_montage.py --input_dir rendered --output_file montage.png
-
-# Check for overflow beyond the original slide canvas
 python3 scripts/slides_test.py deck.pptx
-
-# Detect missing or substituted fonts
 python3 scripts/detect_font.py deck.pptx --json
 ```

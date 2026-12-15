@@ -1,6 +1,6 @@
 ---
 name: academic-voice
-description: Write or revise prose in the voice of a thoughtful, careful, precise academic who cares deeply about reader understanding and writes with personality and purpose. Use for research exposition, scholarly articles, textbook-style explanations, academic summaries, or drafts that should avoid corporate, LinkedIn, Reddit, and GitHub register.
+description: Explicit academic voice revision for scholarly exposition. Focus on reasoning, attribution, reader understanding and the author's register.
 ---
 
 # Academic Voice
@@ -14,6 +14,11 @@ Preserve the project and author's established voice choices. The local manuscrip
 default favors concrete technical subjects over first person, except when explicitly
 naming the authors' own concept or method. This is a local preference, not a journal
 rule; honor an explicitly requested voice and avoid mechanical passive constructions.
+
+For a passage in chat, return the requested text. For author-directed manuscript
+file changes, respect the [approved editing scope](../scientific-writing/references/human-directed-revision.md).
+Keep confidential materials local unless the transfer is explicitly authorized
+and covered by the applicable policy review.
 
 ## Make The Voice Legible
 

@@ -16,9 +16,9 @@ for every task. Honor an explicit provider choice or a local-only restriction.
 - **GPT integrates the result:** check scientific meaning, resolve concrete discrepancies,
   and keep successful prose. Human authors retain scientific decisions and final approval.
 
-For an expression pass, apply the relevant `academic-voice` or `ieee-polishing` guidance
-when available. Keep the manuscript voice convention in `writing_principles.md`,
-including the established first-person preference; avoid mechanical passive rewriting.
+Use the manuscript voice convention in `writing_principles.md`, including the
+established first-person preference. Avoid mechanical passive rewriting. Consult
+specialist voice or IEEE guidance only when it addresses a specific writing need.
 
 ## Prepare and delegate
 

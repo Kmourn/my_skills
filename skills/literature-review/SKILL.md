@@ -1,13 +1,12 @@
 ---
 name: literature-review
-description: Build lightweight, source-grounded technical or narrative literature reviews, surveys, and related-work syntheses. Use to compare method families, reconcile disagreements, identify evidence gaps, or draft a cited review from existing papers. Systematic reviews require an additional agreed design and search/screening record.
+description: Synthesize and compare multiple sources in a technical review, survey or related-work section, resolving disagreements or identifying evidence gaps. A single paper or identifier lookup belongs to paper-lookup.
 license: MIT
 ---
 
 # Literature Review
 
-Answer a bounded review question through sources and a claim-evidence matrix,
-then synthesize method families, disagreements, and gaps. This is a lightweight
+Answer the review question by comparing sources on the dimensions that matter. This is a lightweight
 technical or narrative review workflow, not a claim of exhaustive retrieval or
 PRISMA compliance. Never invent papers, metadata, quotations, results, or details
 that the reviewed sources do not disclose.
@@ -35,12 +34,11 @@ an exhaustive search. Do not describe a narrative review as systematic.
 
 ## Sources and evidence
 
-Read [evidence-workflow.md](references/evidence-workflow.md) when building or
-checking the evidence matrix. Use available `paper-lookup` for scholarly
-retrieval, metadata, full text, and reproducible provenance; read its relevant
-API reference before using that API. If it or another optional tool is absent,
-use actually available, authorized tools or supplied material and report the
-coverage limit. Do not invent a tool result or add a paid provider dependency.
+For detailed source comparison, see [evidence workflow](references/evidence-workflow.md).
+When the question can be answered from supplied papers, work within the agreed
+corpus. If new retrieval is needed and permitted, choose appropriate available
+tools. Use `paper-lookup` for tricky identifier or API issues. Report real
+coverage limits. Never invent a tool result or add a paid provider dependency.
 
 Record the search source, query or endpoint and parameters, access date, bounds,
 and meaningful failures in the existing record. A supplied-paper review should
@@ -63,7 +61,7 @@ An AI source check does not confer human verification.
 
 ## Compare and synthesize
 
-Build the matrix before drafting substantive claims. Choose comparison axes
+Connect each substantive claim to its evidence. Use a matrix when it makes a complex comparison easier to verify. Choose comparison axes
 that answer the question: assumptions, architecture, objectives, data, training,
 evaluation, practical constraints, or chronology where inheritance matters.
 Use the optional technical extraction axes in the evidence reference for model
@@ -89,15 +87,11 @@ reference or a contribution statement.
 ## Draft and check the requested product
 
 Honor the user's Markdown, document, LaTeX, or other chosen format and project
-conventions. Use available `scientific-writing` for a scientific manuscript or
-report where its evidence and consistency workflow is useful; do not require
-undeployed sibling writing skills or automatic style-service calls.
+conventions. For manuscript drafting, use specialized writing guidance only when needed. Do not automatically call external style services.
 
 An authorized internal draft may use located source material and actual local
 results, with missing facts left missing and human review explicitly pending.
-Retain existing evidence/claim IDs, mark affected links `unverified`, and keep
-`submission_ready: false` until the applicable verification and final review
-are complete. Do not invent verifier identities or dates. Reuse prior human
+In a tracked manuscript, retain existing evidence and claim IDs and preserve unverified status until applicable checks and final human review are complete. Do not invent verifier identities or dates. Reuse prior human
 verification only when the source version, proposition, and locator still match.
 
 Cite near each supported proposition or table cell. Distinguish source reports

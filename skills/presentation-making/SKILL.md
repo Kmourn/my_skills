@@ -1,59 +1,15 @@
 ---
 name: presentation-making
-description: Plan, create, revise, and review presentation decks with a clear narrative, accurate content, coherent visual system, editable source, and rendered-slide verification. Use for PowerPoint, Keynote, Google Slides, Beamer, lecture decks, talks, pitches, speaker notes, slide outlines, or slide-level visual and writing review.
+description: 设计或审查汇报内容、叙事、逐页要点、讲稿和讲解节奏，适用于论文汇报、教学或决策演示。已有内容只需制作 PPTX、原稿局部改字或检查文件时，可直接用相应制作工具。
 ---
 
-# Presentation Making
+# 汇报内容与叙事
 
-Turn source material into a presentation built for an audience and a live
-explanation. Preserve technical accuracy while making the argument easier to
-follow than the source alone.
+依据现有材料判断听众、场合、时长和希望听众理解或决定的事。缺失信息确实会改变方向时再询问。只要求提纲、讲稿或建议时，直接交付相应内容。
 
-## Load detailed guidance selectively
+- 由听众需要理解的问题组织顺序。让关键结论有具体证据，解释图表或公式如何支持结论。核对原始数字、符号、引文与来源，保留影响判断的局限。
+- 每页突出一个主要观点或教学步骤。屏幕上保留便于远距离阅读的内容，演讲补充可放备注。需要分步讲解时再设计逐步展示。
+- 有认可的模板或示例时沿用其视觉语言。局部反馈只调整相关内容。反馈默认用于当前任务，跨任务保存须先确认。
+- 需要制作成品时按目标格式保留可编辑对象或可编译源文件，渲染检查实际交付的版面，说明未验证项。单独规划内容无需运行制作流程。
 
-- Read [deck-workflow.md](references/deck-workflow.md) before creating a new
-  deck or substantially restructuring an existing deck.
-- Read [visual-design-review.md](references/visual-design-review.md) when
-  selecting a visual system, designing layouts, or reviewing rendered slides.
-- For a narrow text edit to a few existing slides, use the core rules below
-  without loading both references.
-
-## Core rules
-
-- Establish the audience, purpose, venue, allotted time, source material, and
-  required output format before building.
-- Read the full source relevant to the talk. Do not invent claims, examples,
-  results, equations, references, or quotations.
-- Plan the narrative and the job of each slide before editing the deck.
-- Give each slide one primary point or teaching move.
-- Use an existing approved deck or template as the visual source when one is
-  available. Preserve its typography, margins, colors, and page furniture.
-- Keep one visual system. Do not mix themes or recreate a supplied style from
-  memory.
-- Prefer diagrams, equations, figures, plots, and concrete evidence over dense
-  prose. Do not add decorative images.
-- Keep visible text short enough to read at presentation distance. Put details
-  needed for delivery, but not simultaneous reading, in speaker notes.
-- Preserve notation exactly. Render mathematics with true superscripts,
-  subscripts, primes, limits, and conditioning notation.
-- Use progressive builds only when each step helps the spoken explanation.
-- Keep the source editable. Retain PowerPoint objects or compilable Beamer
-  source rather than flattening the deck into images.
-- Render and inspect every slide before delivery. Fix clipping, overflow,
-  accidental overlap, tiny text, inconsistent spacing, distorted images,
-  placeholder residue, and unreadable citations.
-
-## Workflow
-
-1. Resolve the source and constraints.
-2. Write a slide plan with the point, evidence, layout, and build behavior for
-   every slide.
-3. Select a visual source and map planned slides to suitable layout families.
-4. Build the editable deck with the appropriate presentation tools.
-5. Render the complete deck and inspect every physical slide or overlay.
-6. Correct defects, rerender, and repeat until the review passes.
-7. Report the final deck path and any unresolved content questions.
-
-When the user provides feedback, preserve the exact concern in the current
-task. Treat repeated feedback as a task-local rule; ask before reusing it
-across future tasks or adding it to long-term memory.
+组织新汇报或大幅改写时可参考[叙事与证据](references/deck-workflow.md)。选布局或审查成稿时可查[视觉检查](references/visual-design-review.md)。

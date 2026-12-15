@@ -54,7 +54,9 @@ not force unlike content into the same shape.
 
 ## Rendered-deck checklist
 
-Inspect every slide and every overlay at full-slide size. Confirm that:
+Inspect affected slides and overlays at full-slide size. For new decks,
+global changes or uncertain impact, check the entire deck. Use the following
+criteria for the requested deliverable.
 
 1. No text, equation, image, or shape is clipped or outside the canvas.
 2. No objects overlap unless the overlap is intentional and legible.

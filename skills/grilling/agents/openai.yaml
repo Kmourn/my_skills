@@ -1,3 +1,5 @@
 interface:
   display_name: "Grilling"
-  short_description: "Stress-test thinking a round of questions at a time"
+  short_description: "用分轮追问厘清关键取舍，按决策依赖安排问题并给出建议"
+policy:
+  allow_implicit_invocation: false

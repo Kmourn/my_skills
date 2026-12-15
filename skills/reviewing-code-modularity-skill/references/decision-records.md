@@ -1,6 +1,6 @@
 # Decision Records and Project Context
 
-Before broad architecture recommendations (Mode B, or any recommendation that moves code across modules), check for existing project context. The goal is to avoid recommending against decisions the project already made deliberately.
+Check the relevant project context before broad recommendations or moving code across modules. The goal is to avoid recommending against decisions the project already made deliberately.
 
 ## Read when present
 

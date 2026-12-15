@@ -1,20 +1,8 @@
 # Review Report
 
-The candidate report format for **Mode B** architecture friction scans. Markdown is the default. HTML is opt-in for broad scans only. Use the vocabulary in `language.md` (public surface, leakage, shallow module, locality, change amplification, recommendation strength).
+Use the following examples when the user requests a structured review report. A quick review can return concise findings ordered by risk. Adapt the fields, level of detail and format to the decision. Keep recommendations grounded in real code.
 
-**When to use candidate cards:**
-
-- Mode B architecture friction scans.
-- Broad structure-advice requests.
-- When the user explicitly asks for candidates or a top recommendation.
-
-**Do not use candidate cards for ordinary Mode A fast reviews unless the user asks.** A fast review of a file, diff, PR, or small area returns concise findings ordered by risk — not cards.
-
-A report is only as good as its restraint. A "Top recommendation" plus one or two strong candidates beats a long list of speculative ones. Do not pad the report to look thorough, and ground every candidate in the actual code — no generic architecture advice.
-
-## Default: Markdown candidate report
-
-Present candidates ordered by strength, with the single most important action surfaced first.
+## Markdown example
 
 ````md
 # Modularity Review
@@ -57,20 +45,20 @@ Present candidates ordered by strength, with the single most important action su
 
 Guidance:
 
-- Cap candidates at what is genuinely worth raising — usually 1 to 4. Quality over count.
+- Include only changes with a clear impact.
 - The before/after sketches are dependency or call-shape sketches, not full diffs. Keep them small enough to read at a glance.
-- Every candidate must name *what not to change*. This is where this skill differs from generic architecture tools.
+- Call out scope limits when over-refactoring poses a real risk.
 - If a candidate's only justification is a hypothetical future, mark it Speculative and keep it short.
 
 ## Optional: HTML report
 
-Use only when the user asks for a full/visual architecture report, or when the task is a broad architecture scan across many modules and a memorable artifact helps.
+Use this format when HTML is requested.
 
 Rules:
 
 - Markdown stays the default. HTML is never the default for a normal review.
 - Write a single self-contained `.html` file at the user's requested location within the applicable write boundary. Otherwise, use the task workspace within the current user's actual home directory. An authorized repository report directory is valid. Report the path.
-- Reuse the candidate-card structure above: top recommendation, then cards with strength, files, friction, before/after, testing impact, and what-not-to-change.
+- Use the relevant sections of the Markdown example.
 - Before/after diagrams can be simple boxes-and-arrows. Do not require Tailwind, Mermaid, or a build step. Inline minimal CSS is enough.
 - Do not let visual polish become the work. The findings are the product; the HTML is a wrapper.
 

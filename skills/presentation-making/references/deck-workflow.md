@@ -1,39 +1,38 @@
 # Content-to-deck workflow
 
-Use this workflow for a new deck or a substantial rewrite.
+For a new deck or substantial rewrite, select the sections relevant to the requested output. A talk outline or speaker script can stand on its own.
 
 ## 1. Resolve the source
 
-Identify the exact source material and read it completely. Follow referenced
+Read the relevant source material in context. Follow referenced
 figures, tables, definitions, citations, and appendices when they affect the
 talk. Do not reconstruct a technical claim from memory when the source is
 available.
 
-Record:
+Use the available context to identify
 
-- the audience, venue, time limit, and desired outcome;
-- the central question or claim;
-- the main learning or decision goals;
-- the facts, derivations, examples, caveats, and evidence that must survive;
-- the notation, figures, tables, and citations the deck requires;
+- the audience, venue, time limit, and desired outcome
+- the central question or claim
+- the main learning or decision goals
+- the facts, derivations, examples, caveats, and evidence that must survive
+- the notation, figures, tables, and citations the deck requires
 - any supplied template, example deck, brand system, or format constraint.
 
 ## 2. Build the narrative
 
-Write a slide plan before editing the presentation file. For each planned slide,
-record:
+For a detailed slide plan, useful elements include
 
-- the point or audience move;
-- the source passage, equation, figure, or evidence it represents;
-- the intended layout family;
-- whether it is static or part of a progressive build;
+- the point or audience move
+- the source passage, equation, figure, or evidence it represents
+- the intended layout family
+- whether it is static or part of a progressive build
 - details that belong in speaker notes.
 
 Do not convert source pages or document sections one for one. Combine repeated
 setup, split dense reasoning, and give difficult ideas enough visual space.
 Preserve the source's logic unless a change makes the live explanation clearer.
 
-A useful default arc is:
+A talk can develop along a familiar arc.
 
 1. State the problem, question, or tension.
 2. Introduce only the setup the audience needs.
@@ -46,7 +45,7 @@ Use a different arc when the material calls for one.
 
 ## 3. Select the visual source
 
-When an approved template or example deck exists, inspect it fully and use it as
+When an approved template or example deck exists, inspect relevant pages and use it as
 the source for layouts, typography, spacing, colors, and recurring visual
 devices. Copy and edit a suitable source slide instead of rebuilding its style.
 
@@ -83,14 +82,11 @@ For Beamer:
 Build with tools appropriate to the file format. Keep temporary renders and
 working files outside the final artifact directory when practical.
 
-Then render the complete deck and use
-[visual-design-review.md](visual-design-review.md). Inspect every slide at full
-size, including every physical page created by overlays. Correct defects,
-rerender, and inspect again.
+For a new or substantially rewritten deck, render and inspect every slide at
+full size, including physical pages created by overlays. For a scoped edit,
+check affected pages and shared layouts. Correct defects and check the new
+renders. See [visual review](visual-design-review.md) for specific checks.
 
 ## 6. Capture feedback
 
-After review, record the user's exact feedback in the current task. Treat
-repeated patterns as task-local guidance; ask before applying them to future
-decks or long-term memory. Keep the original concern alongside any concise
-task-local rule.
+Apply feedback to this task. Obtain confirmation before saving preferences for future decks.

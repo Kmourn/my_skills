@@ -1,193 +1,22 @@
 ---
 name: slidev
-description: 仅在用户明确需要网页幻灯片、交互演示或代码现场讲解时，使用 Slidev 制作基于 Markdown 和 Vue 的网页演示；普通 PPTX 汇报优先使用可编辑 PPTX Skill。
+description: 用户点名 Slidev、明确要求网页幻灯片或在演示中运行交互代码时，制作或修改 Markdown 与 Vue 演示。普通 PPTX、静态代码示例、公式或讲稿无需启用。
 metadata:
   short-description: "Build developer slide decks with Slidev"
   author: Anthony Fu
   source: https://github.com/antfu/skills/tree/main/skills/slidev
 ---
 
-# Slidev - Presentation Slides for Developers
+# Slidev 网页演示
 
-Web-based slides maker built on Vite, Vue, and Markdown.
+先核对项目入口、已有主题、依赖版本、包管理器与可用命令。保留 Markdown、Vue 组件和素材的可编辑性，核对技术内容与来源。按目标选择预览、构建或导出，网页演示不默认对外发布。
 
-## When to Use
+## 按当前工作选用参考
 
-- Technical presentations or slidedecks with live code examples
-- Syntax-highlighted code snippets with animations
-- Interactive demos (Monaco editor, runnable code)
-- Mathematical equations (LaTeX) or diagrams (Mermaid, PlantUML)
-- Record presentations with presenter notes
-- Export to PDF, PPTX, or host as SPA
-- Code walkthroughs for developer talks or workshops
+- 新建或调整页面可查 [Markdown 语法](references/core-syntax.md)、[全稿配置](references/core-headmatter.md)、[页面配置](references/core-frontmatter.md)、[布局](references/core-layouts.md)和[组件](references/core-components.md)。
+- 分步讲解可查[动画](references/core-animations.md)、[代码高亮](references/code-line-highlighting.md)、[代码变化](references/code-magic-move.md)。交互代码见[编辑器](references/editor-monaco.md)和[运行示例](references/editor-monaco-run.md)，执行前确认代码来源与授权范围。
+- 按需查[命令](references/core-cli.md)、[导出](references/core-exporting.md)或[托管](references/core-hosting.md)。其他专题按文件名从 `references/` 中选择，如 `diagram-*`、`style-*`、`presenter-*`、`build-*`。
 
-## Quick Start
+在配置了相应脚本的 pnpm 项目中，可用 `pnpm run dev` 预览、`pnpm run build` 构建或 `pnpm run export` 导出。按当前环境确认浏览器依赖，使用实际服务地址和输出路径。
 
-```bash
-pnpm create slidev    # Create project
-pnpm run dev          # Start dev server (opens http://localhost:3030)
-pnpm run build        # Build static SPA
-pnpm run export       # Export to PDF (requires playwright-chromium)
-```
-
-**Verify**: After `pnpm run dev`, confirm slides load at `http://localhost:3030`. After `pnpm run export`, check the output PDF exists in the project root.
-
-## Basic Syntax
-
-```md
----
-theme: default
-title: My Presentation
----
-
-# First Slide
-
-Content here
-
----
-
-# Second Slide
-
-More content
-
-<!--
-Presenter notes go here
--->
-```
-
-- `---` separates slides
-- First frontmatter = headmatter (deck config)
-- HTML comments = presenter notes
-
-## Core References
-
-| Topic | Description | Reference |
-|-------|-------------|-----------|
-| Markdown Syntax | Slide separators, frontmatter, notes, code blocks | [core-syntax](references/core-syntax.md) |
-| Animations | v-click, v-clicks, motion, transitions | [core-animations](references/core-animations.md) |
-| Headmatter | Deck-wide configuration options | [core-headmatter](references/core-headmatter.md) |
-| Frontmatter | Per-slide configuration options | [core-frontmatter](references/core-frontmatter.md) |
-| CLI Commands | Dev, build, export, theme commands | [core-cli](references/core-cli.md) |
-| Components | Built-in Vue components | [core-components](references/core-components.md) |
-| Layouts | Built-in slide layouts | [core-layouts](references/core-layouts.md) |
-| Exporting | PDF, PPTX, PNG export options | [core-exporting](references/core-exporting.md) |
-| Hosting | Build and deploy to various platforms | [core-hosting](references/core-hosting.md) |
-| Global Context | $nav, $slidev, composables API | [core-global-context](references/core-global-context.md) |
-
-## Feature Reference
-
-### Code & Editor
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Line highlighting | `` ```ts {2,3} `` | [code-line-highlighting](references/code-line-highlighting.md) |
-| Click-based highlighting | `` ```ts {1\|2-3\|all} `` | [code-line-highlighting](references/code-line-highlighting.md) |
-| Line numbers | `lineNumbers: true` or `{lines:true}` | [code-line-numbers](references/code-line-numbers.md) |
-| Scrollable code | `{maxHeight:'100px'}` | [code-max-height](references/code-max-height.md) |
-| Code tabs | `::code-group` (requires `comark: true`) | [code-groups](references/code-groups.md) |
-| Monaco editor | `` ```ts {monaco} `` | [editor-monaco](references/editor-monaco.md) |
-| Run code | `` ```ts {monaco-run} `` | [editor-monaco-run](references/editor-monaco-run.md) |
-| Edit files | `<<< ./file.ts {monaco-write}` | [editor-monaco-write](references/editor-monaco-write.md) |
-| Code animations | `` ````md magic-move `` | [code-magic-move](references/code-magic-move.md) |
-| TypeScript types | `` ```ts twoslash `` | [code-twoslash](references/code-twoslash.md) |
-| Import code | `<<< @/snippets/file.js` | [code-import-snippet](references/code-import-snippet.md) |
-
-### Diagrams & Math
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Mermaid diagrams | `` ```mermaid `` | [diagram-mermaid](references/diagram-mermaid.md) |
-| PlantUML diagrams | `` ```plantuml `` | [diagram-plantuml](references/diagram-plantuml.md) |
-| LaTeX math | `$inline$` or `$$block$$` | [diagram-latex](references/diagram-latex.md) |
-
-### Layout & Styling
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Canvas size | `canvasWidth`, `aspectRatio` | [layout-canvas-size](references/layout-canvas-size.md) |
-| Zoom slide | `zoom: 0.8` | [layout-zoom](references/layout-zoom.md) |
-| Scale elements | `<Transform :scale="0.5">` | [layout-transform](references/layout-transform.md) |
-| Layout slots | `::right::`, `::default::` | [layout-slots](references/layout-slots.md) |
-| Scoped CSS | `<style>` in slide | [style-scoped](references/style-scoped.md) |
-| Global layers | `global-top.vue`, `global-bottom.vue` | [layout-global-layers](references/layout-global-layers.md) |
-| Draggable elements | `v-drag`, `<v-drag>` | [layout-draggable](references/layout-draggable.md) |
-| Icons | `<mdi-icon-name />` | [style-icons](references/style-icons.md) |
-
-### Animation & Interaction
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Click animations | `v-click`, `<v-clicks>` | [core-animations](references/core-animations.md) |
-| Rough markers | `v-mark.underline`, `v-mark.circle` | [animation-rough-marker](references/animation-rough-marker.md) |
-| Drawing mode | Press `C` or config `drawings:` | [animation-drawing](references/animation-drawing.md) |
-| Direction styles | `forward:delay-300` | [style-direction](references/style-direction.md) |
-| Note highlighting | `[click]` in notes | [animation-click-marker](references/animation-click-marker.md) |
-
-### Syntax Extensions
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Comark syntax | `comark: true` + `{style="color:red"}` | [syntax-mdc](references/syntax-mdc.md) |
-| Block frontmatter | `` ```yaml `` instead of `---` | [syntax-block-frontmatter](references/syntax-block-frontmatter.md) |
-| Import slides | `src: ./other.md` | [syntax-importing-slides](references/syntax-importing-slides.md) |
-| Merge frontmatter | Main entry wins | [syntax-frontmatter-merging](references/syntax-frontmatter-merging.md) |
-
-### Presenter & Recording
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Recording | Press `G` for camera | [presenter-recording](references/presenter-recording.md) |
-| Timer | `duration: 30min`, `timer: countdown` | [presenter-timer](references/presenter-timer.md) |
-| Remote control | `slidev --remote` | [presenter-remote](references/presenter-remote.md) |
-| Ruby text | `notesAutoRuby:` | [presenter-notes-ruby](references/presenter-notes-ruby.md) |
-
-### Export & Build
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Export options | `slidev export` | [core-exporting](references/core-exporting.md) |
-| Build & deploy | `slidev build` | [core-hosting](references/core-hosting.md) |
-| Build with PDF | `download: true` | [build-pdf](references/build-pdf.md) |
-| Cache images | Automatic for remote URLs | [build-remote-assets](references/build-remote-assets.md) |
-| OG image | `seoMeta.ogImage` or `og-image.png` | [build-og-image](references/build-og-image.md) |
-| SEO tags | `seoMeta:` | [build-seo-meta](references/build-seo-meta.md) |
-
-**Export prerequisite**: `pnpm add -D playwright-chromium` is required for PDF/PPTX/PNG export. If export fails with a browser error, install this dependency first.
-
-### Editor & Tools
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Side editor | Click edit icon | [editor-side](references/editor-side.md) |
-| VS Code extension | Install `antfu.slidev` | [editor-vscode](references/editor-vscode.md) |
-| Prettier | `prettier-plugin-slidev` | [editor-prettier](references/editor-prettier.md) |
-| Eject theme | `slidev theme eject` | [tool-eject-theme](references/tool-eject-theme.md) |
-
-### Lifecycle & API
-
-| Feature | Usage | Reference |
-|---------|-------|-----------|
-| Slide hooks | `onSlideEnter()`, `onSlideLeave()` | [api-slide-hooks](references/api-slide-hooks.md) |
-| Navigation API | `$nav`, `useNav()` | [core-global-context](references/core-global-context.md) |
-
-## Common Layouts
-
-| Layout | Purpose |
-|--------|---------|
-| `cover` | Title/cover slide |
-| `center` | Centered content |
-| `default` | Standard slide |
-| `two-cols` | Two columns (use `::right::`) |
-| `two-cols-header` | Header + two columns |
-| `image` / `image-left` / `image-right` | Image layouts |
-| `iframe` / `iframe-left` / `iframe-right` | Embed URLs |
-| `quote` | Quotation |
-| `section` | Section divider |
-| `fact` / `statement` | Data/statement display |
-| `intro` / `end` | Intro/end slides |
-
-## Resources
-
-- Documentation: https://sli.dev
-- Theme Gallery: https://sli.dev/resources/theme-gallery
-- Showcases: https://sli.dev/resources/showcases
+预览时检查受影响页面的布局、分步顺序、代码可读性与所需交互。新建或全局变更检查全稿。若交付静态导出，打开导出文件检查页数、字体、裁切及交互内容的静态呈现。需要可编辑 PPTX 时另外核对原生对象。明确哪些运行或导出效果尚未验证。

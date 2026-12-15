@@ -1,15 +1,13 @@
 # Interface Design
 
-Use only after a modularity candidate is selected, or when the user explicitly asks for public API / interface design. Use it only when the decision is nontrivial — a new public surface, a moved boundary, or a genuine choice between shapes. Do not use this to justify creating interfaces. Most candidates need one obvious design, not a design exploration.
-
-The goal is to compare *materially different* shapes and recommend one. If the alternatives differ only cosmetically, you do not need this file — propose the one shape and move on. Never invent an artificial interface to fill out the comparison.
+Use this guide when the requested design or authorized implementation involves a meaningful interface choice. A new public surface or a moved boundary can justify comparing alternatives. Skip a formal comparison when one obvious design meets the need.
 
 ## Process
 
-Generate 2 to 4 designs that differ in what the public surface is and what it hides. Skip any design whose precondition the code does not meet.
+Compare viable designs that differ in their public surface or what they hide. Use the options below as examples.
 
 ### Design A: Minimal surface
-- 1-3 public entry points; hide sequencing and implementation detail behind them.
+- Keep entry points few and hide internal sequencing.
 - Prefer a boring, direct implementation.
 - This is usually the right default.
 
@@ -32,7 +30,7 @@ A single implementation with no testing pain does not justify this design.
 
 ## Output
 
-For each design include:
+Choose the details that affect the decision.
 
 1. **Public surface** — the exact functions/types a caller sees.
 2. **Example caller code** — the smallest realistic call site.
@@ -41,7 +39,7 @@ For each design include:
 5. **Tradeoffs** — what this shape costs.
 6. **Why this might be wrong** — the honest failure mode.
 
-End with one **strong recommendation** and a one-line reason. Do not hedge across all designs equally; pick one and say why the others lose for this code.
+Recommend the best-supported design and explain the decisive tradeoff. Identify any missing evidence that could reverse the choice.
 
 ## Guardrail
 

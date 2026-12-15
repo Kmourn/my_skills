@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: A relentless interview to sharpen a plan or design.
+description: 仅供用户显式调用的分轮追问兼容入口，沿用 grilling。
 ---
 
-Read and follow [grilling](../grilling/SKILL.md). This entry is only an explicit shortcut; do not start the interview when the user has not invoked it.
+按 [grilling](../grilling/SKILL.md) 处理当前问题。保留用户指定的范围与已经给出的答案。

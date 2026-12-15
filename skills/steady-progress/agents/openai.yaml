@@ -1,5 +1,5 @@
 interface:
   display_name: "稳健推进"
-  short_description: "按确认范围推进并验收任务，管理版本谱系、按需委派和思考强度"
+  short_description: "按需处理多阶段任务的中断恢复、版本核对、多人集成与交接验收"
 policy:
   allow_implicit_invocation: true

@@ -33,15 +33,15 @@ When an HTML report is needed, render a single self-contained file at the user's
 </html>
 ```
 
-## Header
+## Optional header
 
-Repo name, date, and a compact legend: solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module. No introduction paragraph. Straight into the candidates.
+Repo name, date, and a compact legend: solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module. Keep the focus on the candidates.
 
-## Candidate card
+## Optional candidate card
 
 The diagrams carry the weight. Prose is plain and follows the project's terms. When additional structural vocabulary helps, consult the available [modularity language reference](../reviewing-code-modularity-skill/references/language.md); no separate glossary Skill is required.
 
-Each candidate is one `<article>`:
+A candidate can use one `<article>` with the following fields. Select the fields relevant to the decision.
 
 - **Title**: short, names the deepening (e.g. "Collapse the Order intake pipeline").
 - **Badge row**: recommendation strength (`Strong` = emerald, `Worth exploring` = amber, `Speculative` = slate), plus a tag for the dependency category (`in-process`, `local-substitutable`, `ports & adapters`, `mock`).
@@ -49,14 +49,14 @@ Each candidate is one `<article>`:
 - **Before / After diagram**: the centrepiece. Two columns, side by side. See patterns below.
 - **Problem**: one sentence. What hurts.
 - **Solution**: one sentence. What changes.
-- **Wins**: bullets, ≤6 words each. e.g. "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
+- **Wins**: brief bullets. e.g. "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
 - **ADR callout** (if applicable): one line in an amber-tinted box.
 
-No paragraphs of explanation. If the diagram needs a paragraph to be understood, redraw the diagram.
+Keep explanations short and use a diagram only where it clarifies the change.
 
 ## Diagram patterns
 
-Pick the pattern that fits the candidate. Mix them. Don't make every diagram look the same. Variety is part of the point.
+Pick a pattern suited to the candidate.
 
 ### Dependencies / call flow
 
@@ -92,9 +92,9 @@ Before: a tree of function calls rendered as nested boxes. After: the same tree 
 - Use readable labels sized for the final view; inline CSS can distinguish structural labels from UI text.
 - The default report is static and has no external script, stylesheet, font, or image dependency. An optional external resource must be disclosed rather than called self-contained.
 
-## Top recommendation section
+## Optional top recommendation section
 
-One larger card. Candidate name, one sentence on why, anchor link to its card. That's it.
+Where useful, highlight the top choice with a short rationale and a link to its diagram.
 
 ## Tone
 

@@ -1,6 +1,6 @@
 ---
 name: peer-review
-description: Prepare evidence-driven peer-review reports or internal manuscript pre-reviews with prioritized, constructive comments and review limits. Use for formal reviewer reports, internal pre-submission assessment, or review of revisions; use scientific-critical-thinking for general claim or evidence-quality evaluation.
+description: Prepare a formal journal review, internal manuscript pre-review or assessment of revisions with evidence-linked recommendations. General questions about a single claim, bias or evidence quality need no reviewer report.
 license: MIT
 metadata:
   compatibility: Optional bundled CLIs use the Python 3.10+ standard library and local JSON, CSV, or Markdown. No accounts or new runtime dependencies are required.
@@ -80,8 +80,7 @@ are not independent reproduction.
 
 ## Draft the report
 
-Use the requested venue format. Otherwise include a neutral summary, specific strengths,
-prioritized major/minor comments, and review limits. For revisions, link each prior
+Use the requested scope and venue format. A full report usually includes a neutral summary, specific strengths, prioritized concerns and review limits. For revisions, link each prior
 comment to the reported change, location, evidence, and remaining issue.
 
 Each substantial comment contains:
@@ -103,56 +102,18 @@ In formal review, separate author comments and confidential editor notes accordi
 the actual process. Ordinary scientific criticism belongs in author comments. Internal
 review normally uses one report; no fictitious editor section is required.
 
-## Optional local helpers
+## Optional checks
 
-Use structured helpers only when they add value. Read [tool contracts](references/tool_reference.md)
-for exact schemas/exit codes. Copy relevant assets into the task workspace and populate
-from actual records; declarations are not evidence. Reuse scientific-writing records
-and IDs, exporting only the fields a helper needs rather than duplicating registries.
-Paths below are relative to this skill:
+For local citation, statistical, claim or reporting audits, consult the relevant
+[tool contract](references/tool_reference.md) and supply only the required fields
+from authorized records. The offline helpers test structure and consistency.
+A citation key match does not verify the source. Protect sensitive IDs in reports.
+Formal intake and scaffold checks apply only to actual journal assignments.
+Review lint warnings in context, especially for alternative templates or languages.
 
-```bash
-python3 scripts/select_reporting_guidelines.py study-profile.json --coverage coverage.csv
-python3 scripts/validate_claim_evidence.py claim-matrix.csv
-python3 scripts/audit_statistics_reproducibility.py statistics-checklist.json
-python3 scripts/audit_citations.py manuscript.md references.csv
-```
-
-The citation helper accepts Pandoc-style keys and checks local key/identifier consistency;
-it does not resolve sources or verify support. Located, unverified citations stay
-`not_verified`; warnings remain review items.
-
-For **actual journal review**, optional process checking and a formal scaffold:
-
-```bash
-python3 scripts/validate_review_intake.py completed-intake.json
-python3 scripts/generate_review_scaffold.py completed-intake.json -o private-review.md
-python3 scripts/lint_review.py private-review.md
-```
-
-The journal intake and generator require process declarations; they are not internal
-pre-review gates. The linter expects the bundled formal author/editor headings and
-English fields. Its lexical rules can flag valid advisory recommendations and have
-false negatives; assess findings in context. Internal reviews may be drafted directly
-in the requested format without these three helpers.
-
-Bundled scripts are offline and have no model, network, image, account, or installation
-workflow. Reports emit IDs, counts, codes, and line numbers; use non-sensitive IDs.
-A successful exit means only the documented structural check passed.
-
-## Use available supporting capabilities
-
-- `scientific-critical-thinking`: detailed evidence-quality and bias appraisal when
-  needed; this skill organizes findings into a review report.
-- `paper-lookup`: source discovery/identifier verification when needed within the allowed
-  boundary. Use public bibliographic metadata, never confidential excerpts. No automatic
-  research or attribution lookup is required.
-- `pdf`: extraction or visual inspection of an authorized PDF when needed.
-- `scientific-writing`: evidence-linked revisions and response drafts, preserving its
-  internal-draft and final human-verification requirements.
-
-Check actual availability. Missing optional skills/tools do not block authorized review
-of supplied material; state the concrete verification limit and use available alternatives.
+Use additional retrieval, analysis or writing tools only when the requested work
+needs them and confidentiality permits. Missing optional tools can limit
+verification without blocking review of supplied material.
 
 ## Handoff
 

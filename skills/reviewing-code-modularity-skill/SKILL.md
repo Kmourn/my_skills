@@ -1,120 +1,26 @@
 ---
 name: reviewing-code-modularity-skill
-description: Use when reviewing or changing code structure so a codebase is easier to understand, change, test, or delete — including when the user uses no structural vocabulary, e.g. "this file does too much", "this is hard to test", "I keep editing the same thing in many places", or "this is a mess". Covers module boundaries, file splits, public APIs/exports, dependency direction, coupling/cohesion, shallow layers, over-abstraction, duplicated structural decisions, hard-to-test handlers/components, scattered error mapping, and refactors that move code across modules. Do not use for ordinary bug fixes, formatting, naming-only cleanup, or local edits that do not affect structure.
+description: 审查代码架构、模块职责、依赖方向和公共接口，定位引发跨模块连锁改动或测试困难的原因，或按授权重构边界。普通缺陷修复、格式和局部命名调整可直接处理。
 ---
 
-# Reviewing Code Modularity
+# 代码架构与模块审查
 
-## Goal
+按用户指定的范围检查真实代码、相关调用方和测试。没有指定位置时，可从频繁共同修改的文件、跨模块传播的变化或难以隔离的测试切入。广泛建议和跨模块迁移先核对相关[项目决定](references/decision-records.md)，沿用项目术语。现有架构决定与建议冲突时，指出具体冲突和重议依据。
 
-Reduce code complexity without architecture cosplay.
+## 找到产生复杂度的决定
 
-Improve module ownership, public surfaces, information hiding, dependency direction, and testable seams. Prefer deep modules with small, stable public surfaces and clear dependency direction. Use the smallest restructuring that makes code easier to understand, change, and test — never more.
+- 哪个模块拥有这项行为，调用方需要知道哪些细节？检查公开导出、隐含执行顺序、错误与副作用、依赖方向，以及改一条规则会波及哪些文件。
+- 设想去掉一层封装。调用方是否几乎不用改变，还是必须重复实现隐藏的规则？优先让一个小而明确的接口承担会一起变化的复杂性，分开可能独立演化的规则。按职责决定拆合，避免因行数或表面相似直接重组。
+- 对接口、工厂或依赖注入等新增抽象，指出现有变化、耦合或测试困难。局部调整能解决问题时，保留其他边界。
 
-## Non-negotiables
+## 按请求交付
 
-These hold in every mode. They are the point of this skill — do not dilute them.
+**审查或寻找改进点。** 优先报告最影响维护的具体发现，给出位置、影响机制和最小可行修复。需要比较时区分当前问题和推测性风险。没有值得做的重构时说明理由。审查本身不改文件，不默认开启追问或生成独立报告。
 
-1. Inspect the actual code and nearby conventions before recommending structure. Advice given sight-unseen is usually wrong.
-2. Do not split files by line count. Split by responsibility, or not at all.
-3. Do not create Clean Architecture, DDD, hexagonal layering, SOLID-heavy layering, repositories, factories, adapters, dependency injection, ports, or interfaces unless they solve present complexity in this codebase.
-4. Do not introduce interfaces, factories, or DI for a single implementation unless there is real test-seam or coupling pressure.
-5. Do not merge duplicated-looking code if the concepts may evolve separately. Duplication often beats a wrong abstraction.
-6. Do not propose a broad rewrite when a local restructuring solves the problem.
-7. Preserve behavior unless the user explicitly asks for a behavior change.
-8. Do not create or edit ADRs or other docs unless the user asks.
+**设计接口。** 说明职责归属、隐藏的决定、调用方式和需要保持的行为。仅当方案之间有实际取舍时，参考[接口设计](references/interface-design.md)比较不同形态，说明推荐理由。
 
-## Core vocabulary
+**获准实施。** 直接完成范围内的变更，核对调用、导入、公开行为和兼容性。除用户要求改变的行为外保持原有契约。检查最终差异，执行项目规定的检查及与改动相关的测试、类型、静态或依赖检查。说明未能验证的风险。用户已明确实施范围时，无需先提交候选卡再等待选择。
 
-When terminology matters or you produce a report, use a consistent lens: module, public surface, implementation, responsibility, depth, shallow module, seam, leakage, locality, change amplification, architecture cosplay, recommendation strength. Definitions in `references/language.md`. Prefer the repo's own word for a concept when it has one.
+## 按需参考
 
-## Before any mode
-
-1. Inspect first: folder layout, naming, import direction, nearby similar features, test style, public exports, and existing error/validation conventions. Do not invent a new architecture until you understand the current one.
-2. For each module in scope, ask: What does it own? What should it hide? What is its public surface? Who imports it? What does it import? Can it be tested without booting the whole app?
-3. Read project context when a recommendation is broad or moves code across modules — see `references/decision-records.md`.
-
-Judge complexity by whether future changes get harder: change amplification, cognitive load, unknown unknowns, obscurity. The full catalog is in `references/red-flags.md` and `references/principles.md` — load the relevant section, do not recite it.
-
-## Mode selection
-
-| Mode | Use when | Output |
-| --- | --- | --- |
-| **A — Fast review** | Review a file, diff, PR, module, route, component, or small area. | Findings ordered by risk. No candidate cards. |
-| **B — Friction scan** | Scan a codebase or area for refactoring candidates, improve structure, find boundaries, or ask for a top recommendation. | Candidate cards + top recommendation. |
-| **C — Candidate deepening** | A candidate is chosen, or the user asks to design a public surface/interface. | Owns/hides/surface + design comparison. |
-| **D — Implementation** | The user asks the agent to actually refactor. | Smallest behavior-preserving change + validation. |
-
-Default to the smallest mode that fits. Modes chain when the task is broad: B → C → D.
-
-### Mode A: Fast modularity review
-
-Inspect the code and report findings ordered by risk. For each finding:
-
-- **Severity** — high (causes change amplification or hidden bugs now: leaked decisions, reversed dependencies, side-effectful imports), medium (will bite as the feature grows: shallow layers, mixed responsibilities, weak boundaries), or low (safe to defer: naming, small duplication, cosmetic splits).
-- **File/line** if available.
-- **Why it increases complexity** — name the mechanism.
-- **Smallest useful fix** — behavior-preserving.
-- **What not to change** — only when there is a real over-refactor risk to head off.
-
-Do not use candidate cards and do not write an HTML report in this mode unless the user asks. Concise findings are the product.
-
-### Mode B: Architecture friction scan
-
-Explore the area for friction, then produce a candidate report using `references/review-report.md`:
-
-- A single **top recommendation** first.
-- **1–4 candidates**, each with: current friction (grounded in real code), why complexity increases, smallest useful fix, before/after sketch, testing impact, what not to change, and recommendation strength (Strong | Worth exploring | Speculative).
-
-Markdown is the default. An HTML report is opt-in — only for broad scans or an explicit visual-report request. After presenting candidates, ask which one to explore, unless the user already requested implementation.
-
-### Mode C: Candidate deepening design
-
-Use after the user selects a candidate or asks to design a public surface. Produce:
-
-1. What the module **owns**.
-2. What it **hides**.
-3. The **public surface**.
-4. **Example caller code** — the smallest realistic call site.
-5. The **tests that should survive** unchanged (the behavior contract).
-6. What **not** to refactor.
-7. **2–4 materially different designs**, only when the decision is nontrivial.
-8. **One strong recommendation**, with a one-line reason.
-
-Load `references/interface-design.md` for the design comparison. Comparing designs is not a license to add interfaces — the minimal surface often wins.
-
-### Mode D: Behavior-preserving implementation
-
-Use when asked to actually refactor:
-
-- Make the **smallest behavior-preserving change** that realizes the chosen design.
-- Do not silently change public APIs.
-- Update imports carefully; do not move code without checking callers.
-- Keep unrelated cleanup out of the change.
-- Carry the candidate's "what not to change" guardrail through.
-- Then validate.
-
-Close with: what changed, why the structure is better, what checks were run, and remaining risk. For tiny changes, collapse this into a short paragraph.
-
-## Validation
-
-After edits:
-
-1. Run the smallest relevant tests.
-2. Run typecheck if available.
-3. Run lint if available.
-4. Run import or dependency-boundary checks if available.
-5. Inspect the final diff; confirm no unrelated refactor crept in.
-6. If validation cannot run, state that clearly.
-
-## Reference loading
-
-Use progressive disclosure. Reach for `rg` (or the Grep tool / `grep`); if the right section is not obvious, list headings first with `rg '^## ' references/*.md`, then read only the matching range. Do not recite references — apply them to the code at hand.
-
-- `references/principles.md` — design tradeoffs: deep modules, information hiding, dependency direction, abstraction discipline, file splitting.
-- `references/red-flags.md` — suspected problems; read only the relevant numbered red flags.
-- `references/examples.md` — concrete restructurings when no nearby project pattern is enough.
-- `references/language.md` — shared vocabulary when terminology matters or when producing a report.
-- `references/review-report.md` — candidate report format (Mode B); not for Mode A fast reviews unless asked.
-- `references/interface-design.md` — design exploration for a chosen candidate (Mode C).
-- `references/decision-records.md` — project-context and ADR handling before broad recommendations.
+有具体疑点时再选读[原则](references/principles.md)、[常见信号](references/red-flags.md)、[示例](references/examples.md)或[术语](references/language.md)。用户需要结构化审查报告时，可参考[报告样式](references/review-report.md)。格式服从实际交付目标。

@@ -1,5 +1,5 @@
 interface:
   display_name: "Improve Codebase Architecture"
-  short_description: "Find and grill architecture improvements"
+  short_description: "复用模块审查方法，定位公共接口、内部复杂度与测试之间的取舍"
 policy:
   allow_implicit_invocation: false

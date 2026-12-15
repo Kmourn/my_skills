@@ -19,6 +19,6 @@ license: MIT
 
 ## 专业边界
 
-复杂度与必要验证交 `stop-that-shit`；跨模块结构调整交 `reviewing-code-modularity-skill`；实验比较、指标和运行顺序交 `experiment-plan`；统计设计、方法与解释交 `statistical-analysis`。只在任务实际涉及这些问题时衔接，不自动扩展任务。
+普通实现直接按当前任务处理。需要审查跨模块依赖、规划实验或判断统计方法时，再分别考虑结构审查、实验规划或统计推断。用户点名 `stop-that-shit` 时可用其专门检查推测性扩展。
 
 [来源与适配范围](references/provenance.md)；完整上游 [MIT 许可](LICENSE)及 [ATTRIBUTION](ATTRIBUTION.md)随本 Skill 保留。ATTRIBUTION 是上游历史资料，不是操作指令。

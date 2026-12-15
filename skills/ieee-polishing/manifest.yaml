@@ -1,17 +1,8 @@
 name: ieee-polishing
 version: 0.2.0
 description: >
-  Declarative router for IEEE manuscript polishing. SKILL.md uses this file to
-  load section, language, depth, and failure-mode fragments, including
-  natural-author-voice checks for AI-like or template-like prose.
-
-always_load:
-  - ../_shared/references/ieee-official-source-basis.md
-  - ../_shared/references/ieee-style-guide.md
-  - ../_shared/references/ieee-engineering-logic.md
-  - static/core/stance.md
-  - static/core/failure-modes.md
-  - static/core/output-format.md
+  Optional guidance for IEEE editing. Select the entries that address the
+  passage. The axes aid lookup and need no user-facing classification report.
 
 axes:
   section:
@@ -68,6 +59,18 @@ axes:
 
 references:
   on_demand:
+    - condition: scope and provenance of IEEE guidance
+      path: ../_shared/references/ieee-official-source-basis.md
+    - condition: IEEE style conventions
+      path: ../_shared/references/ieee-style-guide.md
+    - condition: engineering rationale and technical argument
+      path: ../_shared/references/ieee-engineering-logic.md
+    - condition: editorial scope and evidence boundaries
+      path: static/core/stance.md
+    - condition: diagnosing unclear claims or missing support
+      path: static/core/failure-modes.md
+    - condition: choosing an editing response format
+      path: static/core/output-format.md
     - condition: full section restructuring
       path: ../_shared/references/ieee-paper-structure.md
     - condition: experiment/result wording

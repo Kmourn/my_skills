@@ -1,6 +1,14 @@
 # 跨机器部署与核对
 
-框架跟随当前用户指定的仓库、客户端安装位置和实际工具环境，不绑定账户、主机或目录名。根索引按通用、工程、科研、汇报组织；各 Skill 按任务加载。
+框架跟随当前用户指定的仓库、客户端安装位置和实际工具环境，不绑定账户、主机或目录名。根索引区分按需匹配、点名调用与兼容入口。
+
+## 调用与兼容
+
+客户端只需加载全局约定，普通任务无需预读固定技能。部署技能时一并保留各包的 `agents/openai.yaml`，其中 `policy.allow_implicit_invocation: false` 表示按名称显式调用。入口仍可被列出。制作精简安装包时保留原名、依赖和对应许可。
+
+- `grill-me` 兼容入口依赖 `grilling`。`improve-codebase-architecture` 兼容入口依赖 `reviewing-code-modularity-skill`。两组都只维护一份专业流程。
+- `scientific-writing` 可独立承担一般科研写作。`academic-voice` 和 `ieee-polishing` 作为显式专项入口保留，具体风格问题可按需查相关片段。
+- `steady-progress` 处理阶段交接，`planning-with-files` 管理磁盘计划和可选绑定。两者均无需自动加载或启用 Hook。
 
 ## 路径与迁移范围
 

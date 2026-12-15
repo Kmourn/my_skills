@@ -1,2 +1,5 @@
+interface:
+  display_name: "STSS · 精简决策文稿"
+  short_description: "审查或重写方案与决策文稿，精简赘述并保留影响判断的事实和限制"
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false
