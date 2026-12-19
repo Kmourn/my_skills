@@ -2,13 +2,14 @@
 
 [全局约定](codex/AGENTS.md) · [跨机器部署](codex/PORTABILITY.md) · [来源与许可](SOURCES.md)
 
-保留 18 个入口，16 个按需匹配，2 个点名调用。直接说明目标即可。需要特定协作方式时可指定成长、穷举或爆破，无需补齐场景与模式。
+保留 19 个入口，17 个按需匹配，2 个点名调用。直接说明目标即可。需要特定协作方式时可指定成长、穷举或爆破，无需补齐场景与模式。
 
 ## 按需使用
 
 | 任务 | 入口 |
 |---|---|
 | 约定协作方式 | [scene-mode-collaboration](skills/scene-mode-collaboration/SKILL.md) 解释模式、分工与交接 |
+| 调用外部子智能体 | [antigravity-collaboration](skills/antigravity-collaboration/SKILL.md) 通过 Antigravity CLI 委派任务并续聊，默认使用 Gemini Neon (High) |
 | 推进课题 | [research-cycle](skills/research-cycle/SKILL.md) 分配探索预算，验收长时实验，管理版本证据和跨会话交接 |
 | 判断方法是否值得继续 | [research-iteration](skills/research-iteration/SKILL.md) 从失败样本、竞争假说和反例推导新方案 |
 | 设计评测 | [experiment-plan](skills/experiment-plan/SKILL.md) 选择基准、横向对比、纵向消融、分组、随机化和预算 |

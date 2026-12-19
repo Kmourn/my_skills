@@ -5,6 +5,7 @@
 | 来源 | 本地 Skill | 许可证 | 本地适配 |
 | --- | --- | --- | --- |
 | 本地编写 | `scene-mode-collaboration`、`research-cycle` | 本仓库自有 | 按需协商分工和交接。科研推进保留探索预算、脱手验收、版本谱系与证据核对。 |
+| 本地编写 | `antigravity-collaboration` | 本仓库自有 | 通过 [Antigravity CLI 非交互接口](https://antigravity.google/docs/cli/headless/) 发起任务和续聊。使用 Python 标准库，CLI 和登录信息留在本机。 |
 | 本地编写 | `research-iteration` | 本仓库自有 | 从失败样本判断方法边界，推导改动并用简单对照和反例检验。与科研全流程协调、软件评测计划分开使用。 |
 | 本地编写；用户于 2026-10-30 确认的研究价值评估准则 | `research-cycle`、`research-iteration`、`literature-review`、`peer-review`、`experiment-plan`，共用[研究价值与实质区分](skills/_shared/references/research-value-and-differentiation.md) | 本地自编部分沿用现有授权状态 | 不以“绝对原创”为门槛，依据最接近工作辨明新增价值、真实重合与可检验差异；按需读取单份共享参考，普通综述与统计复核不强制生成贡献评估。 |
 | 本地编写；用户于 2026-10-30 确认的人主导修稿流程 | `scientific-writing` 的[交互修稿](skills/scientific-writing/references/human-directed-revision.md)，由 IEEE 专项参考按需引用 | 随 `scientific-writing` 的 MIT 许可 | 人给建议，AI 先定位并展示原文、拟改文及范围，作者确认后只改选中部分；保留当前基线，用实际源码差异及 PDF 比较效果。基于本次用户约定独立编写，不复制或安装调研候选包。 |

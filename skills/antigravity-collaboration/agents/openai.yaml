@@ -1,0 +1,4 @@
+interface:
+  display_name: "Antigravity 协作"
+  short_description: "让 Codex 通过 Antigravity CLI 委派任务给 Gemini 并续接会话"
+  default_prompt: "用 $antigravity-collaboration 调用 Gemini 协助当前任务，按需分工并核实结果。"
